@@ -4,7 +4,7 @@ import pickle
 from utils import *
 
 
-with open('./best_model.pkl', 'rb') as file:
+with open('../best_model.pkl', 'rb') as file:
     model = pickle.load(file)
 
 st.title("Bank Churn Prediction App")
