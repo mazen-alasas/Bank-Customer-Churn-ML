@@ -2,9 +2,12 @@ import streamlit as st
 import pandas as pd
 import pickle
 from utils import *
+from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_PATH = BASE_DIR / "best_model.pkl"
 
-with open('../best_model.pkl', 'rb') as file:
+with open(MODEL_PATH, "rb") as file:
     model = pickle.load(file)
 
 st.title("Bank Churn Prediction App")
