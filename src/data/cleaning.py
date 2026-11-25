@@ -1,12 +1,11 @@
 import pandas as pd
-from pathlib import Path
 
-RAW = Path("data/raw")
-OUT = Path("data/processed")
-OUT.mkdir(parents=True, exist_ok=True)
+from src.config import DATA_PROCESSED, DATA_RAW
 
-train = pd.read_csv(RAW / "train.csv")
-test = pd.read_csv(RAW / "test.csv")
+DATA_PROCESSED.mkdir(parents=True, exist_ok=True)
+
+train = pd.read_csv(DATA_RAW / "train.csv")
+test = pd.read_csv(DATA_RAW / "test.csv")
 
 cols_to_drop = ["id", "CustomerId", "Surname"]
 train = train.drop(columns=cols_to_drop)
@@ -20,6 +19,6 @@ for col in ["HasCrCard", "IsActiveMember"]:
     train[col] = train[col].astype(int)
     test[col] = test[col].astype(int)
 
-train.to_csv(OUT / "train_clean.csv", index=False)
-test.to_csv(OUT / "test_clean.csv", index=False)
+train.to_csv(DATA_PROCESSED / "train_clean.csv", index=False)
+test.to_csv(DATA_PROCESSED / "test_clean.csv", index=False)
 print("saved train:", train.shape, "test:", test.shape)
