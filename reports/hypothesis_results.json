@@ -1,0 +1,60 @@
+[
+  {
+    "hypothesis": "Churn rate differs by Geography",
+    "test": "chi-square",
+    "statistic": 7343.188449142018,
+    "p_value": 0.0,
+    "effect_size": 0.21101703877936998,
+    "effect_name": "Cramer's V",
+    "decision": "reject H0"
+  },
+  {
+    "hypothesis": "Churn rate differs by Gender",
+    "test": "chi-square",
+    "statistic": 3537.162806373963,
+    "p_value": 0.0,
+    "effect_size": 0.146454497230317,
+    "effect_name": "Cramer's V",
+    "decision": "reject H0"
+  },
+  {
+    "hypothesis": "Churn rate differs by NumOfProducts",
+    "test": "chi-square",
+    "statistic": 29121.00656205178,
+    "p_value": 0.0,
+    "effect_size": 0.42022160628186406,
+    "effect_name": "Cramer's V",
+    "decision": "reject H0"
+  },
+  {
+    "hypothesis": "Churn rate differs by IsActiveMember",
+    "test": "chi-square",
+    "statistic": 7289.140718965769,
+    "p_value": 0.0,
+    "effect_size": 0.21023903508586025,
+    "effect_name": "Cramer's V",
+    "decision": "reject H0"
+  },
+  {
+    "hypothesis": "Mean Age differs between churned and stayed customers",
+    "test": "Welch t-test + Mann-Whitney U",
+    "t_statistic": 139.05817678608565,
+    "t_p_value": 0.0,
+    "mannwhitney_statistic": 3406209247.0,
+    "p_value": 0.0,
+    "effect_size": 0.8880007969302107,
+    "effect_name": "Cohen's d",
+    "decision": "reject H0"
+  },
+  {
+    "hypothesis": "Mean Balance differs between churned and stayed customers",
+    "test": "Welch t-test + Mann-Whitney U",
+    "t_statistic": 52.881726741592026,
+    "t_p_value": 0.0,
+    "mannwhitney_statistic": 2640407668.0,
+    "p_value": 0.0,
+    "effect_size": 0.32012684908345584,
+    "effect_name": "Cohen's d",
+    "decision": "reject H0"
+  }
+]
