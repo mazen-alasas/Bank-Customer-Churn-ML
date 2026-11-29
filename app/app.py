@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from utils import FEATURES, THRESHOLD, load_model, predict_churn, risk_band, top_reasons
+from utils import FEATURES, THRESHOLD, ensure_model, load_model, predict_churn, risk_band, top_reasons
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -17,8 +17,12 @@ st.title("Bank Customer Churn Prediction")
 st.write("Baseline XGBoost pipeline. Threshold: 0.65. The pipeline handles all preprocessing.")
 
 if not MODEL_PATH.exists():
-    st.error("Model file not found: models/churn_pipeline.pkl. Train the model first.")
-    st.stop()
+    with st.spinner("Downloading model from GitHub Release..."):
+        try:
+            ensure_model(MODEL_PATH)
+        except Exception:
+            st.error("Model file not found and download failed. Train the model first or check the release.")
+            st.stop()
 
 model = load_model(MODEL_PATH)
 
