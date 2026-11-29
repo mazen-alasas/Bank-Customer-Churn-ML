@@ -1,21 +1,48 @@
+import joblib
 import pandas as pd
-from sklearn.preprocessing import LabelEncoder
-from sklearn.preprocessing import MinMaxScaler
 
-def drop_columns(df, columns):
-    df = df.drop(columns, axis = 1)
-    return df
+FEATURES = [
+    "CreditScore",
+    "Geography",
+    "Gender",
+    "Age",
+    "Tenure",
+    "Balance",
+    "NumOfProducts",
+    "HasCrCard",
+    "IsActiveMember",
+    "EstimatedSalary",
+]
+
+THRESHOLD = 0.65
 
 
-def encode_categorical_columns(df):
-    df = df.replace({
-            'Geography': {'France': 1, 'Spain': 2, 'Germany': 3},
-            'Gender'   : {'Male' : 0, 'Female' : 1},  
-            'HasCrCard': {'Yes': 1, 'No': 0},
-            'IsActiveMember': {'Yes': 1, 'No': 0}
-         })
-    return df
+def load_model(path):
+    return joblib.load(path)
 
 
-def scale_columns(df, columns):
-    return MinMaxScaler().fit_transform(df[columns])
+def risk_band(prob):
+    if prob >= 0.65:
+        return "High"
+    if prob >= 0.35:
+        return "Medium"
+    return "Low"
+
+
+def top_reasons(row):
+    reasons = []
+    if row["NumOfProducts"] >= 3:
+        reasons.append("Has 3+ products")
+    if row["Age"] >= 51:
+        reasons.append("Age 51+")
+    if row["Geography"] == "Germany":
+        reasons.append("Customer from Germany")
+    if row["IsActiveMember"] == 0:
+        reasons.append("Inactive member")
+    return reasons
+
+
+def predict_churn(model, df):
+    proba = model.predict_proba(df[FEATURES])[:, 1]
+    pred = (proba >= THRESHOLD).astype(int)
+    return proba, pred
